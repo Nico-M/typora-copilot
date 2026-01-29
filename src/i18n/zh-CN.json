@@ -1,0 +1,200 @@
+{
+  "button": {
+    "ok": "确定",
+    "cancel": "取消",
+    "delete": "删除",
+    "understand": "我知道了"
+  },
+  "copilot-status": {
+    "Normal": "就绪",
+    "Warning": "警告",
+    "InProgress": "正在生成",
+    "Disabled": "已禁用"
+  },
+  "chat": {
+    "you": "你",
+    "input-placeholder": "询问 Copilot",
+    "button": {
+      "send": "发送",
+      "stop": "停止",
+      "new-session": "新会话",
+      "edit-chat-title": "编辑会话标题",
+      "delete-session": "删除会话"
+    },
+    "welcome": {
+      "title": "询问 Copilot",
+      "subtitle": "获取写作、回答问题或生成文档创意的帮助"
+    },
+    "dialog": {
+      "edit-chat-title": {
+        "title": "编辑会话标题",
+        "html": [
+          "<input id=\"new-chat-title\" type=\"text\" value=\"{{SESSION_TITLE}}\" style=\"width: 100%; margin-top: 8px; margin-bottom: 8px; font-size: 14pt; font-weight: bold;\" />"
+        ]
+      },
+      "delete-session": {
+        "title": "删除 Copilot 聊天会话",
+        "html": "<p>确定要删除会话“{{SESSION_TITLE}}”吗？</p>"
+      }
+    },
+    "prompt-style": {
+      "tooltip": "设置 Prompt 风格",
+      "Normal": "正常",
+      "Academic": "学术",
+      "Creative": "创意",
+      "CatGirl": "🐱 猫娘！",
+      "cat-girl-name": "喵喵"
+    },
+    "pick-model": {
+      "tooltip": "选择模型"
+    }
+  },
+  "dialog": {
+    "sign-in": {
+      "title": "登录 GitHub Copilot",
+      "html": [
+        "<span>你的 GitHub 设备激活码为：</span>",
+        "<div style=\"margin-top: 8px; margin-bottom: 8px; font-size: 14pt; font-weight: bold;\">",
+        "  {{USER_CODE}}",
+        "</div>",
+        "<span>该激活码已复制到剪贴板。请在浏览器中打开以下链接，并粘贴代码以登录：</span>",
+        "<div style=\"margin-top: 8px; margin-bottom: 8px;\">",
+        "  <a href=\"{{VERIFICATION_URI}}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+        "    打开验证页面",
+        "  </a>",
+        "</div>",
+        "<span>在完成验证<strong>之后</strong>点击“确定”。</span>"
+      ]
+    },
+    "sign-in-request-failed": {
+      "title": "GitHub Copilot 登录请求失败",
+      "html": [
+        "<p>无法向 GitHub Copilot 发送登录登录请求。</p>",
+        "<p>这很可能是由于网络问题导致的。请检查您的网络连接并重试。</p>",
+        "<div style=\"border-left: 4px solid #f00; padding: 10px 15px 5px; margin-top: 20px; background: #fef5f5;\">",
+        "  <p style=\"text-align: left;\"><strong>⚠️ 注意：</strong>对于中国大陆用户，请确保您的网络环境能够正常访问 GitHub Copilot 的服务。这通常需要配置代理。</p>",
+        "  <p style=\"text-align: left;\">大多数代理软件默认<strong>只会影响浏览器流量</strong>，<i>不会</i>接管其他应用程序的网络连接，因此<strong>仅开启代理软件可能不足以让 Typora 正常访问 GitHub Copilot，即使您启用了代理软件的“全局模式”</strong>。</p>",
+        "  <p style=\"text-align: left;\">——大多数代理软件的“全局模式”仅意味着将所有请求重定向到代理服务器，这并不能改变它们只接管了浏览器流量的事实。</p>",
+        "</div>",
+        "<div style=\"margin-top: 20px; padding: 10px 15px 20px; background: #f5f8fa; border: 1px solid #ccc; border-radius: 4px;\">",
+        "  <p style=\"text-align: left;\">一些代理软件提供“代理网卡”功能，能够通过虚拟网卡接管所有网络流量，从而使 Typora 也能通过代理访问 GitHub Copilot 的服务。</p>",
+        "  <p style=\"text-align: left;\">此功能在不同的代理软件中有不同的名称：</p>",
+        "  <ul style=\"text-align: left;\">",
+        "    <li>如果您使用 <strong>CFW/Clash Verge/V2RayN</strong>，可以启用“<strong>Tun 模式</strong>”。</li>",
+        "    <li>如果使用 <strong>ClashX Pro</strong>，可以启用“<strong>增强模式</strong>”。</li>",
+        "  </ul>",
+        "</div>"
+      ]
+    },
+    "signed-in": {
+      "title": "已登录 GitHub Copilot",
+      "html": ["<p>您已成功登录 Copilot。</p>", "<p>按“确定”继续。</p>"]
+    },
+    "sign-in-verification-failed": {
+      "title": "GitHub Copilot 登录验证失败",
+      "html": [
+        "<p>未能完成 GitHub Copilot 登录过程。</p>",
+        "<p>请确保您已经在浏览器中完成验证<strong>再</strong>点击 OK。</p>",
+        "<p>如果问题持续，请检查您的网络连接并重试。</p>",
+        "<div style=\"border-left: 4px solid #f00; padding: 10px 15px 5px; margin-top: 20px; background: #fef5f5;\">",
+        "  <p style=\"text-align: left;\"><strong>⚠️ 注意：</strong>对于中国大陆用户，请确保您的网络环境能够正常访问 GitHub Copilot 的服务。这通常需要配置代理。</p>",
+        "  <p style=\"text-align: left;\">大多数代理软件默认<strong>只会影响浏览器流量</strong>，<i>不会</i>接管其他应用程序的网络连接，因此<strong>仅开启代理软件可能不足以让 Typora 正常访问 GitHub Copilot，即使您启用了代理软件的“全局模式”</strong>。</p>",
+        "  <p style=\"text-align: left;\">——大多数代理软件的“全局模式”仅意味着将所有请求重定向到代理服务器，这并不能改变它们只接管了浏览器流量的事实。</p>",
+        "</div>",
+        "<div style=\"margin-top: 20px; padding: 10px 15px 20px; background: #f5f8fa; border: 1px solid #ccc; border-radius: 4px;\">",
+        "  <p style=\"text-align: left;\">一些代理软件提供“代理网卡”功能，能够通过虚拟网卡接管所有网络流量，从而使 Typora 也能通过代理访问 GitHub Copilot 的服务。</p>",
+        "  <p style=\"text-align: left;\">此功能在不同的代理软件中有不同的名称：</p>",
+        "  <ul style=\"text-align: left;\">",
+        "    <li>如果您使用 <strong>CFW/Clash Verge/V2RayN</strong>，可以启用“<strong>Tun 模式</strong>”。</li>",
+        "    <li>如果使用 <strong>ClashX Pro</strong>，可以启用“<strong>增强模式</strong>”。</li>",
+        "  </ul>",
+        "</div>"
+      ]
+    },
+    "warn-nodejs-above-20-required-for-typora-above-1-10": {
+      "title": "需要安装 Node.js ≥ 20 才能在 Typora 1.10 及以上版本中运行此插件",
+      "html": [
+        "<p>需要安装 Node.js ≥ 20 才能在 Typora 1.10 及以上版本中运行此插件，但是未找到有效的 Node.js 路径。</p>",
+        "<p>当前 Typora 版本为 <code>{{TYPORA_VERSION}}</code>。</p>",
+        "<p>",
+        "  请安装 <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 或在“设置 → Node.js → Node.js 路径”中指定 Node.js 路径，并重新启动 Typora 以生效。",
+        "</p>"
+      ]
+    },
+    "warn-nodejs-above-20-required-for-typora-under-1-9": {
+      "title": "需要安装 Node.js ≥ 20 才能在 Typora 1.9 以下版本中运行此插件",
+      "html": [
+        "<p>需要安装 Node.js ≥ 20 才能在 Typora 1.9 以下版本中运行此插件，但是未找到有效的 Node.js 路径。</p>",
+        "<p>当前 Typora 版本为 <code>{{TYPORA_VERSION}}</code>。</p>",
+        "<p>",
+        "  请安装 <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 或在“设置 → Node.js → Node.js 路径”中指定 Node.js 路径，并重新启动 Typora 以生效。",
+        "</p>"
+      ]
+    },
+    "warn-nodejs-above-20-required-on-macOS": {
+      "title": "需要安装 Node.js ≥ 20 才能运行此插件",
+      "html": [
+        "<p>需要 Node.js ≥ 20 才能在 macOS 上运行此插件，但是未找到有效的 Node.js 路径。</p>",
+        "<p>",
+        "  请安装 <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 或在“设置 → Node.js → Node.js 路径”中指定 Node.js 路径，并重新启动 Typora 以生效。",
+        "</p>"
+      ]
+    }
+  },
+  "footer": {
+    "menu": {
+      "sign-in": "登录以认证 Copilot",
+      "sign-out": "退出登录",
+      "not-authorized": "你的 GitHub 账户尚未订阅 Copilot",
+      "disable-completions": "禁用建议",
+      "enable-completions": "启用建议",
+      "settings": "设置"
+    }
+  },
+  "hint": {
+    "generated-by-copilot": "由 GitHub Copilot 生成"
+  },
+  "settings-panel": {
+    "title": "Copilot：设置",
+    "general": {
+      "title": "通用设置",
+      "disable-completions": {
+        "label": "禁用建议",
+        "description": "在 Typora 中禁用 Copilot 生成的补全或建议"
+      },
+      "use-inline-completion-text-in-source": {
+        "label": "在源代码模式下使用内联补全文本（Beta）",
+        "description": "在源代码模式下使用内联补全文本，而不是建议面板"
+      },
+      "use-inline-completion-text-in-preview-code-blocks": {
+        "label": "在预览模式代码块中使用内联补全文本（Early alpha）",
+        "description": "在预览模式的代码块中使用内联补全文本，而不是建议面板",
+        "warning": "此功能仍处于早期阶段，很可能会损坏你的文档。请谨慎使用。"
+      }
+    },
+    "nodejs": {
+      "title": "Node.js",
+      "note": "自 Typora v1.10 起，所有平台都需要 Node.js ≥ 20 才能运行此插件。",
+      "constant": {
+        "PATH_AUTO_DETECT": "自动检测",
+        "PATH_BUNDLED": "内置"
+      },
+      "node-path": {
+        "label": "Node.js 路径（重启 Typora 生效）",
+        "description": "选择或输入 Copilot LSP 使用的 Node.js 路径",
+        "message": {
+          "retrieving-version": "正在获取位于 \"{{PATH}}\" 的 Node.js 版本...",
+          "updated": "已更新 Node.js 路径为 \"{{PATH}}\" ({{VERSION}})",
+          "updated-auto": "已更新 Node.js 路径为自动检测",
+          "warn-invalid": "无法获取位于 \"{{PATH}}\" 的 Node.js 版本",
+          "warn-invalid-version": "期望 Node.js 版本 ≥ 20，但是在 \"{{PATH}}\" 中找到的版本为 {{VERSION}}",
+          "warn-empty-select-or-input": "请选择或输入有效的 Node.js 路径",
+          "warn-empty-input": "请输入有效的 Node.js 路径"
+        }
+      }
+    }
+  }
+}

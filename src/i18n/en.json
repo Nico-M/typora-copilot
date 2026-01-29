@@ -1,0 +1,189 @@
+{
+  "button": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "understand": "I understand"
+  },
+  "copilot-status": {
+    "Normal": "Ready",
+    "Warning": "Warning",
+    "InProgress": "In Progress",
+    "Disabled": "Disabled"
+  },
+  "chat": {
+    "you": "You",
+    "input-placeholder": "Ask Copilot",
+    "button": {
+      "send": "Send",
+      "stop": "Stop",
+      "new-session": "New session",
+      "edit-chat-title": "Edit chat title",
+      "delete-session": "Delete session"
+    },
+    "welcome": {
+      "title": "Ask Copilot",
+      "subtitle": "Get help with writing, answering questions, or generating ideas for your document."
+    },
+    "dialog": {
+      "edit-chat-title": {
+        "title": "New chat title",
+        "html": [
+          "<input id=\"new-chat-title\" type=\"text\" value=\"{{SESSION_TITLE}}\" style=\"width: 100%; margin-top: 8px; margin-bottom: 8px; font-size: 14pt; font-weight: bold;\" />"
+        ]
+      },
+      "delete-session": {
+        "title": "Delete Copilot Chat session",
+        "html": "<p>Sure you want to delete the session \"{{SESSION_TITLE}}\"?</p>"
+      }
+    },
+    "prompt-style": {
+      "tooltip": "Set Prompt Style",
+      "Normal": "Normal",
+      "Academic": "Academic",
+      "Creative": "Creative",
+      "CatGirl": "🐱 Cat Girl!",
+      "cat-girl-name": "Vanilla"
+    },
+    "pick-model": {
+      "tooltip": "Pick Model"
+    }
+  },
+  "dialog": {
+    "sign-in": {
+      "title": "Sign in to GitHub Copilot",
+      "html": [
+        "<span>The device activation code is:</span>",
+        "<div style=\"margin-top: 8px; margin-bottom: 8px; font-size: 14pt; font-weight: bold;\">",
+        "  {{USER_CODE}}",
+        "</div>",
+        "<span>",
+        "  It has been copied to your clipboard. Please open the following link in your browser",
+        "  and paste the code to sign in:",
+        "</span>",
+        "<div style=\"margin-top: 8px; margin-bottom: 8px;\">",
+        "  <a href=\"{{VERIFICATION_URI}}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+        "    Open verification page",
+        "  </a>",
+        "</div>",
+        "<span>Press OK <strong>after</strong> you have completed the verification.</span>"
+      ]
+    },
+    "sign-in-request-failed": {
+      "title": "GitHub Copilot sign-in request failed",
+      "html": [
+        "<p>Could not send the sign-in request to GitHub Copilot.</p>",
+        "<p>This may be due to a network issue. Please check your internet connection and try again.</p>"
+      ]
+    },
+    "signed-in": {
+      "title": "Signed in to Copilot",
+      "html": ["<p>You have successfully signed in to Copilot.</p>", "<p>Press OK to continue.</p>"]
+    },
+    "sign-in-verification-failed": {
+      "title": "GitHub Copilot sign-in verification failed",
+      "html": [
+        "<p>Failed to complete the sign-in process for GitHub Copilot.</p>",
+        "<p>Please ensure that you have finished the verification in your browser <strong>before</strong> clicking OK.</p>",
+        "<p>If the issue persists, check your internet connection and try again.</p>"
+      ]
+    },
+    "warn-nodejs-above-20-required-for-typora-above-1-10": {
+      "title": "Node.js ≥ 20 is required to run this plugin under Typora ≥ 1.10",
+      "html": [
+        "<p>",
+        "  Node.js ≥ 20 is required to run this plugin under Typora ≥ 1.10,",
+        "  but no valid Node.js path is found.",
+        "</p>",
+        "<p>The current Typora version is <code>{{TYPORA_VERSION}}</code>.</p>",
+        "<p>",
+        "  Either install <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 or specify Node.js path in “Settings → Node.js → Node.js path”, and restart Typora",
+        "  to take effect.",
+        "</p>"
+      ]
+    },
+    "warn-nodejs-above-20-required-for-typora-under-1-9": {
+      "title": "Node.js ≥ 20 is required to run this plugin under Typora < 1.9",
+      "html": [
+        "<p>",
+        "  Node.js ≥ 20 is required to run this plugin under Typora < 1.9,",
+        "  but no valid Node.js path is found.",
+        "</p>",
+        "<p>The current Typora version is <code>{{TYPORA_VERSION}}</code>.</p>",
+        "<p>",
+        "  Either install <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 or specify Node.js path in “Settings → Node.js → Node.js path”, and restart Typora",
+        "  to take effect.",
+        "</p>"
+      ]
+    },
+    "warn-nodejs-above-20-required-on-macOS": {
+      "title": "Node.js ≥20 is required to run this plugin",
+      "html": [
+        "<p>",
+        "  Node.js ≥ 20 is required to run this plugin on macOS,",
+        "  but no valid Node.js path is found.",
+        "</p>",
+        "<p>",
+        "  Either install <a href=\"https://nodejs.org/en/download/\" target=\"_blank\">Node.js</a>",
+        "  ≥ 20 or specify Node.js path in “Settings → Node.js → Node.js path”, and restart Typora",
+        "  to take effect.",
+        "</p>"
+      ]
+    }
+  },
+  "footer": {
+    "menu": {
+      "sign-in": "Sign in to authenticate Copilot",
+      "sign-out": "Sign out",
+      "not-authorized": "Your GitHub account is not subscribed to Copilot",
+      "disable-completions": "Disable completions",
+      "enable-completions": "Enable completions",
+      "settings": "Settings"
+    }
+  },
+  "hint": {
+    "generated-by-copilot": "Generated by GitHub Copilot"
+  },
+  "settings-panel": {
+    "title": "Copilot: Settings",
+    "general": {
+      "title": "General",
+      "disable-completions": {
+        "label": "Disable completions",
+        "description": "Disable completions or suggestions from Copilot in Typora"
+      },
+      "use-inline-completion-text-in-source": {
+        "label": "Use inline completion text in source mode (Beta)",
+        "description": "Use inline completion text in source mode instead of suggestion panel"
+      },
+      "use-inline-completion-text-in-preview-code-blocks": {
+        "label": "Use inline completion text in preview code blocks (Early alpha)",
+        "description": "Use inline completion text in preview code blocks instead of suggestion panel",
+        "warning": "This feature is still in early alpha and is likely to corrupt your document. Use with caution."
+      }
+    },
+    "nodejs": {
+      "title": "Node.js",
+      "note": "Since Typora v1.10, Node.js ≥ 20 is required for all platforms to run this plugin.",
+      "constant": {
+        "PATH_AUTO_DETECT": "Auto detect",
+        "PATH_BUNDLED": "Bundled"
+      },
+      "node-path": {
+        "label": "Node.js path (applied after restart)",
+        "description": "Select or enter the Node.js path to use for running Copilot LSP",
+        "message": {
+          "retrieving-version": "Retrieving Node.js version for \"{{PATH}}\"...",
+          "updated": "Updated Node.js path to \"{{PATH}}\" ({{VERSION}})",
+          "updated-auto": "Updated Node.js path to auto detected path",
+          "warn-invalid": "Failed to retrieve Node.js version for \"{{PATH}}\"",
+          "warn-invalid-version": "Expected Node.js version ≥ 20 for \"{{PATH}}\", but got {{VERSION}}",
+          "warn-empty-select-or-input": "Please select or enter a valid Node.js path",
+          "warn-empty-input": "Please enter a valid Node.js path"
+        }
+      }
+    }
+  }
+}
