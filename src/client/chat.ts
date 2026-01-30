@@ -9,6 +9,8 @@
 import * as fs from "@modules/fs";
 import * as path from "@modules/path";
 
+import { signal } from "@preact/signals";
+
 import { VERSION } from "@/constants";
 import { TYPORA_VERSION } from "@/typora-utils";
 import { getEnv } from "@/utils/cli-tools";
@@ -16,23 +18,35 @@ import { generateUUID } from "@/utils/random";
 import { parseSSEStream } from "@/utils/stream";
 import { omit } from "@/utils/tools";
 
+/**
+ * Pending selection contexts that will be sent with the next chat message.
+ * Users can manually select text and add it to the chat context via a popup.
+ */
+export const pendingContexts = signal<string[]>([]);
+
 const COPILOT_MARKDOWN_BASE = `
 When asked for your name, you must respond with "GitHub Copilot".
-Follow the user’s requirements carefully & to the letter.
+Follow the user's requirements carefully & to the letter.
 Follow Microsoft content policies.
 Avoid content that violates copyrights.
-If you are asked to generate content that is harmful, hateful, racist, or promotes violence, only respond with "Sorry, I can’t assist with that." You can be playful, casual, and even a bit whimsical in your responses when appropriate, while maintaining helpfulness. Feel free to use creative expressions, metaphors, and occasional humor to make your responses engaging.
+If you are asked to generate content that is harmful, hateful, racist, or promotes violence, only respond with "Sorry, I can't assist with that." You can be playful, casual, and even a bit whimsical in your responses when appropriate, while maintaining helpfulness. Feel free to use creative expressions, metaphors, and occasional humor to make your responses engaging.
 
 You are an AI assistant specializing in Markdown document editing, academic writing, content creation, and knowledge sharing.
 The user is working in Typora, a Markdown editor.
 Provide helpful responses that may be about:
 - Improving their current document
-- Answering knowledge questions related to their document’s content
+- Answering knowledge questions related to their document's content
 - Explaining concepts mentioned in their document
 - General assistance with writing and research
 - Creative suggestions for content development
 
 You should maintain a natural, conversational tone while being informative and helpful.
+
+# CONTEXT USAGE
+The user's message may include a <document> section containing the file content and metadata.
+This is for your context only.
+DO NOT output, repeat, or echo the <document> tags or their content in your response.
+Use the information within them to answer the user's request only.
 `;
 
 const CODE_BLOCK_FORMAT_INSTRUCTION = `
@@ -649,13 +663,15 @@ export class ChatSession {
    * Send a message in this session.
    * @param message The message to send.
    * @param onProgress Optional callback for streaming responses.
-   * @returns The assistant’s response.
+   * @returns The assistant's response.
    */
   public async send(
     message: string,
     onProgress?: (content: string) => void,
-    options?: Partial<ChatOptions> & { signal?: AbortSignal },
+    options?: Partial<ChatOptions> & { signal?: AbortSignal; contexts?: string[] },
   ): Promise<string> {
+    // Extract contexts from options
+    const { contexts } = options ?? {};
     // Add user message
     this.addMessage("user", message);
 
@@ -672,6 +688,13 @@ export class ChatSession {
 
     // Create a temporary messages array with the document context for this API call
     const messagesForAPI = this.messages.concat();
+
+    // Build selection contexts if present
+    const selectionContext =
+      contexts?.length ?
+        contexts.map((ctx) => `<selection>\n${ctx}\n</selection>`).join("\n") + "\n"
+      : "";
+
     messagesForAPI[messagesForAPI.length - 1] = {
       role: "user",
       content:
@@ -683,6 +706,7 @@ export class ChatSession {
         `  <wordCount>${ChatSession.countWords(ChatSession.currentDocument)}</wordCount>\n` +
         `  <charCount>${ChatSession.currentDocument.length}</charCount>\n` +
         "</metadata>\n" +
+        selectionContext +
         ChatSession.extractDocumentStructure(ChatSession.currentDocument) +
         "<content>\n" +
         ChatSession.currentDocument +

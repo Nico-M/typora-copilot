@@ -59,7 +59,12 @@ export const attachSuggestionPanel = (
         { x: options.cm.cursorCoords().left, y: options.cm.cursorCoords().top }
       : getCaretCoordinate();
     if (!pos) return;
-    $(".suggestion-panel").css("top", `calc(${pos.y}px + 1.5em)`);
+    const height = $(".suggestion-panel").outerHeight() || 0;
+    if (pos.y + 30 + height > window.innerHeight) {
+      $(".suggestion-panel").css("top", `${Math.max(0, pos.y - height)}px`);
+    } else {
+      $(".suggestion-panel").css("top", `calc(${pos.y}px + 1.5em)`);
+    }
   };
   if (options?.cm) options.cm.on("scroll", scrollListener);
   $("content").on("scroll", scrollListener);
@@ -97,8 +102,14 @@ const SuggestionPanel: FC<SuggestionPanelProps> = ({
   // Calculate actual width after mount, and adjust position
   useEffect(() => {
     const actualWidth = containerRef.current!.getBoundingClientRect().width;
+    const actualHeight = containerRef.current!.getBoundingClientRect().height;
 
     containerRef.current!.style.left = `min(${x}px, calc(${x}px + ${maxAvailableWidth}px - ${actualWidth}px))`;
+
+    // Check vertical overflow and adjust position if needed
+    if (y + 30 + actualHeight > window.innerHeight) {
+      containerRef.current!.style.top = `${Math.max(0, y - actualHeight)}px`;
+    }
 
     // Highlight syntax using CodeMirror
     const cm = CodeMirror.fromTextArea(codeAreaRef.current!, {

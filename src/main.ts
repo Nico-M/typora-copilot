@@ -11,6 +11,8 @@ import type { Completion } from "./client";
 import { createCopilotClient } from "./client";
 import { ChatSession } from "./client/chat";
 import CompletionTaskManager from "./completion";
+import { attachSelectionPopup } from "./components/SelectionPopup";
+import "./components/SelectionPopup.scss";
 import { attachSuggestionPanel } from "./components/SuggestionPanel";
 import { PLUGIN_DIR, VERSION } from "./constants";
 import { attachFooter } from "./footer";
@@ -713,6 +715,45 @@ Promise.defer(async () => {
    * UI Misc *
    ***********/
   attachFooter(copilot);
+
+  /* Selection change handler for showing selection popup */
+  // Variable to track popup cleanup function
+  let selectionPopupCleanup: (() => void) | null = null;
+
+  const handleSelectionChange = debounce({ delay: 100 }, () => {
+    if (!Files.editor) return;
+
+    const windowSelection = window.getSelection();
+    const isChatPanel = windowSelection?.anchorNode?.parentElement?.closest(".copilot-chat-panel");
+
+    let selection = "";
+    let mode: "add" | "copy" = "add";
+
+    if (isChatPanel && windowSelection?.toString().trim()) {
+      // Selection in chat panel: use copy mode
+      selection = windowSelection.toString().trim();
+      mode = "copy";
+    } else if (Files.editor.selection.getRangy()?.toString().trim()) {
+      // Selection in editor: use add mode
+      selection = Files.editor.selection.getRangy()!.toString().trim();
+    }
+
+    if (selection) {
+      // Non-empty selection: show popup
+      if (selectionPopupCleanup) {
+        selectionPopupCleanup();
+      }
+      selectionPopupCleanup = attachSelectionPopup(selection, mode);
+    } else {
+      // Empty selection: remove popup
+      if (selectionPopupCleanup) {
+        selectionPopupCleanup();
+        selectionPopupCleanup = null;
+      }
+    }
+  });
+
+  document.addEventListener("selectionchange", handleSelectionChange);
 
   /**************************
    * Initialize Copilot LSP *

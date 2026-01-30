@@ -1,0 +1,44 @@
+.chat-context-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.context-tag {
+  display: flex;
+  align-items: center;
+  background-color: var(--code-bg-color);
+  border: 1px solid var(--window-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  max-width: 100%;
+}
+
+.context-tag-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 6px;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.context-tag-remove {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--text-color);
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+}
+
+.context-tag-remove:hover {
+  opacity: 1;
+  background-color: var(--item-hover-bg-color);
+}

@@ -5,6 +5,7 @@ import hljs from "highlight.js";
 import { marked } from "marked";
 import { markedHighlight } from "marked-highlight";
 import { render } from "preact";
+import type { FC } from "preact/compat";
 import { useCallback, useEffect, useRef } from "preact/hooks";
 
 import type { ChatModel } from "@/client/chat";
@@ -15,12 +16,14 @@ import {
   COPILOT_MARKDOWN_INSTRUCTIONS,
   ChatSession,
   listCopilotChatModels,
+  pendingContexts,
 } from "@/client/chat";
 import { t } from "@/i18n";
 
 import CopilotIcon from "./CopilotIcon";
 
 import "./ChatPanel.scss";
+import "./ChatContext.scss";
 
 interface ChatPanelProps {
   onClose: () => void;
@@ -197,6 +200,9 @@ const ChatPanel: FC<ChatPanelProps> = ({ onClose }) => {
     const userMessage = input.value.trim();
     if (!userMessage || isSending.value) return;
 
+    // Use pending contexts
+    const contexts = [...pendingContexts.value];
+
     // Add user message
     messages.value = [
       ...messages.value,
@@ -206,8 +212,9 @@ const ChatPanel: FC<ChatPanelProps> = ({ onClose }) => {
       },
     ];
 
-    // Clear input
+    // Clear input and pending contexts
     input.value = "";
+    pendingContexts.value = [];
 
     // Show typing indicator
     isThinking.value = true;
@@ -240,6 +247,7 @@ const ChatPanel: FC<ChatPanelProps> = ({ onClose }) => {
         {
           model: models.value.find((model) => model.id === modelId.value),
           signal: abortControllerRef.current.signal,
+          contexts: contexts.length > 0 ? contexts : undefined,
         },
       )
       .then((fullContent) => {
@@ -821,6 +829,29 @@ const InputArea: FC<InputAreaProps> = ({
 
   return (
     <div className="chat-panel-input-container">
+      {/* Pending contexts tags */}
+      {pendingContexts.value.length > 0 && (
+        <div className="chat-context-tags">
+          {pendingContexts.value.map((context, index) => (
+            <div key={index} className="context-tag">
+              <span className="context-tag-text">
+                {context.length > 50 ? context.substring(0, 50) + "..." : context}
+              </span>
+              <button
+                className="context-tag-remove"
+                onClick={() => {
+                  pendingContexts.value = pendingContexts.value.filter((_, i) => i !== index);
+                }}
+                title="Remove from context">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z" />
+                </svg>
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="chat-input-wrapper">
         <textarea
           ref={measureRef}
