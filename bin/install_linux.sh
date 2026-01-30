@@ -38,6 +38,19 @@ escape_for_sed() {
   echo "$1" | sed -E 's/[]\/$*.^|[]/\\&/g'
 }
 
+# Determine source directory
+SCRIPT_DIR="$(dirname "$0")"
+PROJECT_ROOT="$SCRIPT_DIR/.."
+
+if [[ -f "$PROJECT_ROOT/dist/index.js" ]]; then
+  SOURCE_DIR="$PROJECT_ROOT/dist"
+elif [[ -f "$PROJECT_ROOT/index.js" ]]; then
+  SOURCE_DIR="$PROJECT_ROOT"
+else
+  echo "Error: Could not find index.js in dist/ or root directory. Please build the project first or check the release package." >&2
+  exit 1
+fi
+
 # Find `window.html` in Typora installation path
 path_found=false
 success=false
@@ -82,13 +95,12 @@ for path in "${paths[@]}"; do
             # Insert script
             echo "$new_content" >"$window_html_path"
 
-            # Copy `<cwd>/../` to `<path_of_window_html>/copilot/` directory
+            # Copy content from SOURCE_DIR to `<path_of_window_html>/copilot/` directory
             copilot_path=$(dirname "$window_html_path")/copilot
-            if [[ ! -d "$copilot_path" ]]; then
-              echo "Copying Copilot plugin files to \"$copilot_path\"..."
-              mkdir -p "$copilot_path"
-              cp -r "$(dirname "$0")/../" "$copilot_path"
-            fi
+            echo "Copying Copilot plugin files to \"$copilot_path\"..."
+            rm -rf "$copilot_path"
+            mkdir -p "$copilot_path"
+            cp -r "$SOURCE_DIR/." "$copilot_path"
 
             echo "Successfully installed Copilot plugin in Typora."
 
@@ -104,9 +116,14 @@ for path in "${paths[@]}"; do
         index_js_path="$copilot_path/index.js"
         if [[ ! -f "$index_js_path" ]]; then
           echo "Warning: Corrupted Copilot installation detected. Expected \"$index_js_path\" but it does not exist."
-          echo "Please delete the entire \"$copilot_path\" directory and re-run this installer."
-          echo "Do NOT place the release inside Typora's installation folder (especially not under \"copilot\")."
-          echo "Download/extract it to any other folder and run this script from there."
+          echo "Repairing Copilot installation..."
+          
+          rm -rf "$copilot_path"
+          mkdir -p "$copilot_path"
+          cp -r "$SOURCE_DIR/." "$copilot_path"
+          
+          echo "Successfully repaired Copilot plugin in Typora."
+          success=true
           break
         fi
 
